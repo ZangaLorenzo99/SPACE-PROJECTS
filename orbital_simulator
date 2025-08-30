@@ -1,0 +1,66 @@
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+# ---------------------------
+# Parameters
+# ---------------------------
+mu = 398600.4418  # Earth's gravitational parameter, km^3/s^2
+R_earth = 6371.0  # Earth's radius in km
+altitude = 500.0  # Satellite altitude above Earth's surface in km
+
+# Initial conditions
+r0 = R_earth + altitude    # initial radius (from Earth's center)
+v0 = np.sqrt(mu / r0)      # circular orbit velocity
+initial_pos = np.array([r0, 0, 0])    # initial position vector
+initial_vel = np.array([0, v0, 0])    # initial velocity vector
+
+# Simulation time
+orbital_period = 2 * np.pi * np.sqrt(r0**3 / mu)  # seconds
+t_span = [0, orbital_period]  # simulate one full orbit
+t_eval = np.linspace(t_span[0], t_span[1], 1000)  # time points
+
+# ---------------------------
+# Equations of motion
+# ---------------------------
+def two_body_equations(t, y):
+    r = y[:3]
+    v = y[3:]
+    norm_r = np.linalg.norm(r)
+    a = -mu * r / norm_r**3
+    return np.hstack((v, a))
+
+# ---------------------------
+# Solve the system
+# ---------------------------
+y0 = np.hstack((initial_pos, initial_vel))
+solution = solve_ivp(two_body_equations, t_span, y0, t_eval=t_eval, rtol=1e-8)
+
+# Extract position for plotting
+x, y, z = solution.y[0], solution.y[1], solution.y[2]
+
+# ---------------------------
+# 3D Visualization
+# ---------------------------
+fig = plt.figure(figsize=(8, 8))
+ax = fig.add_subplot(111, projection='3d')
+
+# Plot Earth as a sphere
+u, v = np.mgrid[0:2*np.pi:50j, 0:np.pi:25j]
+earth_x = R_earth * np.cos(u) * np.sin(v)
+earth_y = R_earth * np.sin(u) * np.sin(v)
+earth_z = R_earth * np.cos(v)
+ax.plot_surface(earth_x, earth_y, earth_z, color='b', alpha=0.3)
+
+# Plot orbit trajectory
+ax.plot(x, y, z, 'r', label='Satellite Orbit')
+ax.scatter(x[0], y[0], z[0], color='g', label='Start')
+
+# Labels and plot settings
+ax.set_xlabel('X (km)')
+ax.set_ylabel('Y (km)')
+ax.set_zlabel('Z (km)')
+ax.set_title('Orbital Trajectory Simulation')
+ax.legend()
+ax.set_box_aspect([1,1,1])
+plt.show()
