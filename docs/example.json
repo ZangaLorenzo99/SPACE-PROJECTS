@@ -1,0 +1,33 @@
+{
+  "orbit": {
+    "perigee": 500,
+    "apogee": 1800.0,
+    "inclination": 57.0,
+    "raan": 20.0,
+    "argument": 60.0,
+    "anomaly": 0
+  },
+  "j2": true,
+  "station_deg": [
+    45.46,
+    9.19
+  ],
+  "mask_deg": 10,
+  "nominal_period_s": 6491.190630783911,
+  "duration_s": 19473.571892351734,
+  "sample_step_s": 6.491190630783912,
+  "sampled_passes": [
+    {
+      "first_s": 6199.087052398636,
+      "last_s": 6367.858008799018,
+      "peak_deg": 11.912173100633762
+    },
+    {
+      "first_s": 12761.68078012117,
+      "last_s": 13209.57293364526,
+      "peak_deg": 74.62541662034435
+    }
+  ],
+  "energy_drift": 1.241229341530925e-13,
+  "hz_drift": 3.3880140604423796e-14
+}

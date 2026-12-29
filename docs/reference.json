@@ -1,0 +1,23 @@
+{
+  "orbit": {
+    "perigee": 500,
+    "apogee": 500,
+    "inclination": 0,
+    "raan": 0,
+    "argument": 0,
+    "anomaly": 0
+  },
+  "j2": false,
+  "station_deg": [
+    45.46,
+    9.19
+  ],
+  "mask_deg": 10,
+  "nominal_period_s": 5668.144369061165,
+  "duration_s": 5668.144369061165,
+  "sample_step_s": 5.668144369061165,
+  "sampled_passes": [],
+  "energy_drift": 3.674838211509268e-14,
+  "h_drift": 1.8352077286064296e-14,
+  "closure_km": 2.827406282079479e-10
+}
